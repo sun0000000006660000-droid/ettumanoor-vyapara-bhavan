@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ettumanoor Vyapara Bhavan — Booking</title>
+<style>
+:root{
+  --gold:#c99216;
+  --gold2:#e3ad32;
+  --ink:#171717;
+  --cream:#faf7f0;
+  --muted:#6d6a64;
+  --white:#fff;
+  --line:#e9e4da;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--cream)}
+a{text-decoration:none;color:inherit}
+.topbar{background:#211f1c;color:#eee;padding:8px 5%;font-size:12px;display:flex;justify-content:space-between;gap:20px}
+.nav{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #00000012}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}
+.brand-text{font-family:Georgia,serif;line-height:1.05;font-size:19px;letter-spacing:.4px}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:600}
+.navlinks a:hover{color:var(--gold)}
+.book-btn{background:var(--gold);color:#fff;border:0;border-radius:7px;padding:15px 23px;font-weight:800;cursor:pointer;box-shadow:0 7px 20px #c9921640}
+.hero{min-height:590px;position:relative;background:
+linear-gradient(90deg,#111a1dcc 0%,#11111170 47%,#11111120 100%),
+url("https://ettumanoorvyaparabhavan.com/wp-content/uploads/2024/01/20221101_141947.webp") center/cover;
+display:flex;align-items:center;padding:80px 5% 145px;color:white}
+.hero-copy{max-width:620px}
+.kicker{color:#f1c457;text-transform:uppercase;letter-spacing:3px;font-size:13px;font-weight:800}
+h1{font:normal 62px/1.03 Georgia,serif;margin:15px 0}
+.hero p{font-size:18px;line-height:1.7;max-width:530px;color:#f5f2eb}
+.hero-actions{display:flex;gap:14px;align-items:center;margin-top:28px}
+.hero-book{font-size:16px;padding:17px 30px}
+.secondary{border:1px solid #ffffff99;color:#fff;padding:16px 25px;border-radius:7px}
+.search-card{position:absolute;left:5%;right:5%;bottom:-54px;background:white;color:var(--ink);border-radius:15px;padding:22px;box-shadow:0 18px 50px #00000020;display:grid;grid-template-columns:1.1fr 1fr 1fr .8fr auto;gap:12px;align-items:end}
+.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px;font-weight:700}
+.field input,.field select{width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.section{padding:120px 5% 70px;max-width:1250px;margin:auto}
+.section.white{max-width:none;background:#fff}
+.section-inner{max-width:1250px;margin:auto}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title small{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.section-title h2{font:normal 42px Georgia,serif;margin:10px 0}
+.section-title p{color:var(--muted);margin:auto;max-width:620px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 25px #00000008}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card-body{padding:22px}
+.card h3{font:normal 25px Georgia,serif;margin:0 0 8px}
+.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.card .outline{display:inline-block;border:1px solid var(--gold);color:#9b6c00;padding:10px 16px;border-radius:6px;font-weight:700;font-size:13px;margin-top:8px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#fff;padding:30px;border-radius:14px;text-align:center;border:1px solid var(--line)}
+.icon{width:52px;height:52px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#fff5d9;color:var(--gold);font-size:24px}
+.feature h3{font:normal 22px Georgia,serif;margin:15px 0 8px}
+.feature p{color:var(--muted);line-height:1.6;font-size:14px}
+.cta{margin-top:30px;padding:55px 5%;background:linear-gradient(90deg,#1e1b18e8,#1e1b188f),url("https://ettumanoorvyaparabhavan.com/wp-content/uploads/2024/01/20221101_141947.webp") center/cover;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.cta h2{font:normal 38px Georgia,serif;margin:0 0 8px}
+.cta p{margin:0;color:#eee}
+.footer{background:#171614;color:#ddd;padding:35px 5%;display:flex;justify-content:space-between;font-size:13px}
+@media(max-width:900px){
+ .navlinks{display:none}
+ .hero{min-height:650px;padding-bottom:180px}
+ h1{font-size:47px}
+ .search-card{grid-template-columns:1fr 1fr;bottom:-120px}
+ .search-card .book-btn{grid-column:1/-1}
+ .cards,.features{grid-template-columns:1fr}
+ .section{padding-top:180px}
+ .cta,.footer{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+ .topbar{display:none}
+ .nav{height:66px}
+ .brand-text{font-size:15px}
+ .brand-mark{width:35px;height:35px}
+ .hero{padding:55px 6% 190px}
+ h1{font-size:40px}
+ .hero p{font-size:15px}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .search-card{left:4%;right:4%;grid-template-columns:1fr;bottom:-210px}
+ .search-card .book-btn{grid-column:auto}
+ .section{padding-left:6%;padding-right:6%;padding-top:250px}
+ .section-title h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📍 Ettumanoor, Kottayam, Kerala</span>
+  <span>☎ 0481 253 4241 &nbsp; · &nbsp; ✉ info@evb.in</span>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#">
+    <div class="brand-mark">✦</div>
+    <div class="brand-text">ETTUMANOOR<br>VYAPARA BHAVAN</div>
+  </a>
+  <nav class="navlinks">
+    <a href="#">HOME</a><a href="#rooms">ROOMS</a><a href="#halls">MARRIAGE HALLS</a>
+    <a href="#conference">CONFERENCE HALL</a><a href="#gallery">GALLERY</a>
+    <a href="#about">ABOUT US</a><a href="#contact">CONTACT</a>
+    <button class="book-btn" onclick="openBooking()">BOOK NOW</button>
+  </nav>
+  <button class="book-btn" onclick="openBooking()">BOOK NOW</button>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">Comfort · Events · Hospitality</div>
+    <h1>Welcome to<br>Ettumanoor Vyapara Bhavan</h1>
+    <p>A comfortable place to stay and a trusted destination for memorable events in Ettumanoor.</p>
+    <div class="hero-actions">
+      <button class="book-btn hero-book" onclick="openBooking()">☷ &nbsp; BOOK NOW</button>
+      <a class="secondary" href="#rooms">Explore rooms & halls →</a>
+    </div>
+  </div>
+
+  <div class="search-card">
+    <div class="field"><label>I WANT TO BOOK</label>
+      <select id="type"><option>Rooms</option><option>Marriage Halls</option><option>Conference Hall</option></select>
+    </div>
+    <div class="field"><label>CHECK-IN</label><input type="datetime-local" id="checkin"></div>
+    <div class="field"><label>CHECK-OUT</label><input type="datetime-local" id="checkout"></div>
+    <div class="field"><label>GUESTS</label><select><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option></select></div>
+    <button class="book-btn" onclick="checkAvailability()">CHECK AVAILABILITY</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="features">
+    <div class="feature"><div class="icon">▣</div><h3>Comfortable Rooms</h3><p>Well furnished A/C and Non-A/C rooms for a pleasant stay.</p></div>
+    <div class="feature"><div class="icon">♢</div><h3>Elegant Halls</h3><p>Spacious venues for weddings, celebrations and functions.</p></div>
+    <div class="feature"><div class="icon">✓</div><h3>Easy Booking</h3><p>Check availability, reserve online and receive confirmation.</p></div>
+  </div>
+</section>
+
+<section class="section white" id="rooms">
+<div class="section-inner">
+  <div class="section-title"><small>Stay with us</small><h2>Book Your Space</h2><p>Choose a room or venue and check availability before booking.</p></div>
+  <div class="cards">
+    <article class="card"><img src="https://ettumanoorvyaparabhavan.com/wp-content/uploads/2024/01/r1.jpg" alt="Rooms"><div class="card-body"><h3>Rooms</h3><p>A/C and Non-A/C rooms with comfortable amenities. Rates are based on a 24-hour booking period.</p><a class="outline" href="#rooms" onclick="openBooking()">VIEW ROOMS →</a></div></article>
+    <article class="card" id="halls"><img src="https://ettumanoorvyaparabhavan.com/wp-content/uploads/2024/01/m4.webp" alt="Marriage halls"><div class="card-body"><h3>Marriage Halls</h3><p>Spacious halls for weddings, family celebrations and special occasions.</p><a class="outline" href="#halls" onclick="openBooking()">VIEW HALLS →</a></div></article>
+    <article class="card" id="conference"><img src="https://ettumanoorvyaparabhavan.com/wp-content/uploads/2024/01/m5.webp" alt="Conference hall"><div class="card-body"><h3>Conference Hall</h3><p>A professional venue for meetings, seminars, conferences and corporate events.</p><a class="outline" href="#conference" onclick="openBooking()">VIEW VENUE →</a></div></article>
+  </div>
+</div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-title"><small>Why book with us</small><h2>Simple, Clear & Convenient</h2></div>
+  <div class="features">
+    <div class="feature"><div class="icon">₹</div><h3>Transparent Rates</h3><p>Clear pricing before you proceed to payment.</p></div>
+    <div class="feature"><div class="icon">◷</div><h3>24-Hour Rooms</h3><p>Room rates are calculated for each 24-hour booking period.</p></div>
+    <div class="feature"><div class="icon">⌁</div><h3>Online Confirmation</h3><p>Payment and booking confirmation can be sent to the customer.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div><h2>Ready to book?</h2><p>Reserve your room or hall without searching through the website.</p></div>
+  <button class="book-btn hero-book" onclick="openBooking()">BOOK NOW</button>
+</section>
+
+<footer class="footer"><span>© Ettumanoor Vyapara Bhavan</span><span>Rooms · Marriage Halls · Conference Hall</span></footer>
+
+<script>
+function openBooking(){
+  // Replace this with the real SUN Booking page when connected.
+  window.location.href="/booking/";
+}
+function checkAvailability(){
+  const a=document.getElementById("checkin").value,b=document.getElementById("checkout").value;
+  if(!a||!b){alert("Please select check-in and check-out.");return;}
+  window.location.href="/booking/";
+}
+</script>
+</body>
+</html>
